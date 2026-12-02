@@ -1,0 +1,1 @@
+Independent community project, not affiliated with any data protection authority, legislature or government. Operational guidance, not legal advice: every result is `advisory_only`. Code and registry licensed under [Apache-2.0](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant/blob/main/LICENSE).

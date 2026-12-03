@@ -109,7 +109,7 @@ For example, an ad pixel for California users:
 | `data_category` | `standard` (default), `sensitive` or `children` |
 | `detail` | `false` (default) or `true` |
 
-Returns a short verdict: `id` (`PRIVACY:<origin>:TRANSFER`), `to` (the destination code), `status` and `risk` (`low`, `medium` or `high`). `"fallback": true` is added when the origin has no record and the EU GDPR baseline was used. A `US` origin needs no state, because the transfer rules are the same in every state. For example, from the UK to the US:
+Returns a short verdict: `id` (`PRIVACY:<origin>:TRANSFER`), `to` (the destination code), `status` and `risk` (`low`, `medium` or `high`). `"fallback": true` is added when the origin has no record and the EU GDPR baseline was used. `"own_law_not_covered": true` (since 0.2.4) is added when the origin is a state or province with its own privacy law that the registry does not cover yet (`CA-AB`, `CA-BC`): the verdict is its country's, a baseline only. A `US` origin needs no state, because the transfer rules are the same in every state. For example, from the UK to the US:
 
 ```json
 {"advisory_only":true,"id":"PRIVACY:GB:TRANSFER","to":"US","status":"conditional","risk":"low"}

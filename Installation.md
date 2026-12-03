@@ -31,7 +31,7 @@ docker run -i --rm --network none --read-only --cap-drop ALL --security-opt no-n
   ghcr.io/itssaeedyari/mcp-server-privacy-compliance-assistant:latest
 ```
 
-The container needs no network, no write access and no mounted folders. Pin a version tag such as `:0.2.3` instead of `:latest` if you prefer.
+The container needs no network, no write access and no mounted folders. Pin a version tag such as `:0.2.4` instead of `:latest` if you prefer.
 
 ## From source
 
@@ -50,7 +50,7 @@ In a client config, use `"command": "uv", "args": ["run", "--directory", "/ABSOL
 
 Registry corrections ship as new releases, so updating also updates the legal data.
 
-- **uvx** caches the package. To get a new release, run `uvx mcp-server-privacy-compliance-assistant@latest` once, or pin a version in your client config: `"args": ["mcp-server-privacy-compliance-assistant@0.2.3"]`.
+- **uvx** caches the package. To get a new release, run `uvx mcp-server-privacy-compliance-assistant@latest` once, or pin a version in your client config: `"args": ["mcp-server-privacy-compliance-assistant@0.2.4"]`.
 - **pip:** `pip install --upgrade mcp-server-privacy-compliance-assistant`.
 - **Docker:** `docker pull ghcr.io/itssaeedyari/mcp-server-privacy-compliance-assistant:latest`, or change the pinned tag.
 

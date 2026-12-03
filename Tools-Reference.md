@@ -54,6 +54,12 @@ Use it for a quick, exact answer to a deadline or threshold question, or to find
   {"advisory_only":true,"matches":[{"id":"PRIVACY:US-FEDERAL:BREACH_NOTIFY","title":"Breach notification deadline","score":1.0,"value":60,"unit":"days"}],"total":1,"needs_subnational_resolution":true}
   ```
 
+- `"resolved_via": "parent"` (since 0.2.3) means the state or province named has no record of its own, and the values are its country's. For a US state they are the federal sectoral rules only, and the state's own breach notification statute also applies. `"own_law_not_covered": true` is added when the state or province has its own privacy law that the registry does not cover yet (`CA-AB`, `CA-BC`): the country's values are then a baseline only. *"US-WY breach notification deadline"* returns:
+
+  ```json
+  {"advisory_only":true,"matches":[{"id":"PRIVACY:US-FEDERAL:BREACH_NOTIFY","title":"Breach notification deadline","score":1.0,"value":60,"unit":"days"}],"total":1,"resolved_via":"parent"}
+  ```
+
 - `value` is the headline number only. `detail=true` adds `note` (the conditions, the exceptions and who must be told by when), `source_url` and `last_verified` to each match, and the `disclaimer` and `registry` block to the result. Use it before you give someone a deadline to act on. `CONSENT` has no note.
 
 ## Obligations

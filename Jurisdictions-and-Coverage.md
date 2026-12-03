@@ -78,9 +78,9 @@ Values are as of the registry's `last_updated` date (2026-12-04). Each record wa
 | A law name (`GDPR`, `UK GDPR`, `CCPA`, `CPRA`, `LGPD`, `PIPL`, `DPDP`, `DIFC`, `ADGM`) | The same as `EU`, `GB`, `US-CA`, `US-CA`, `BR`, `CN`, `IN`, `AE-DIFC`, `AE-ADGM` |
 | A member state written with its union (`EU-DE`) | The same as `DE` |
 | `US` | `needs_subnational_resolution` with the 25 state options, as IDs (`PRIVACY:US-CA`), and the federal sectoral baseline (`US-FEDERAL`): the assistant asks which state applies. A `search_privacy_rules` result gives the `US-FEDERAL` values with `"needs_subnational_resolution": true` (since 0.2.1). The transfer check gives the federal verdict without it, in the short result and (since 0.2.2) the full one, because the transfer rules are the same in every state |
-| A US state without a record (`US-WY`) | `US-FEDERAL`, with a note that the state's data breach notification statute still applies |
-| A Canadian province without a record (`CA-ON`) | `CA` (PIPEDA), with a note |
-| `CA-AB` or `CA-BC` | `CA` as a baseline, with a note that the province has its own private-sector law the registry does not cover yet |
+| A US state without a record (`US-WY`) | `US-FEDERAL`, with a note that the state's data breach notification statute still applies. A `search_privacy_rules` result has `"resolved_via": "parent"` instead of the note (since 0.2.3) |
+| A Canadian province without a record (`CA-ON`) | `CA` (PIPEDA), with a note (`"resolved_via": "parent"` in a search result) |
+| `CA-AB` or `CA-BC` | `CA` as a baseline, with a note that the province has its own private-sector law the registry does not cover yet (`"resolved_via": "parent"` and `"own_law_not_covered": true` in a search result) |
 | A country without a record (`MX`, `NO`) | The EU GDPR baseline as the high-water mark, with `fallback_applied: true` (`fallback: true` in the short search and transfer results) so the assistant says it is not local law |
 
 `CA` is Canada; California is `US-CA`.

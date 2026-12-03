@@ -25,11 +25,11 @@ You can also open it from Settings > Developer > Edit Config.
 }
 ```
 
-Quit Claude Desktop completely and reopen it. `privacy` should appear with 4 tools.
+Quit Claude Desktop completely and reopen it. `privacy` should appear with 5 tools.
 
 ## Cursor
 
-Use `~/.cursor/mcp.json` for all projects, or `.cursor/mcp.json` inside one project. The content is the same as for Claude Desktop. Then open Cursor Settings, find the MCP section, check that `privacy` is enabled with 4 tools, and use the chat in **Agent** mode.
+Use `~/.cursor/mcp.json` for all projects, or `.cursor/mcp.json` inside one project. The content is the same as for Claude Desktop. Then open Cursor Settings, find the MCP section, check that `privacy` is enabled with 5 tools, and use the chat in **Agent** mode.
 
 ## VS Code
 
@@ -68,9 +68,9 @@ All three servers can run side by side in one client; see [Working with the Secu
 - **"Server failed to start" or "uvx: command not found":** desktop apps often do not see your shell's `PATH`. Use the full path to uvx as `command` (`which uvx` on macOS/Linux, `where uvx` on Windows).
 - **You do not need to name the tools.** Ask normally, such as *"What does our cookie banner need for users in France and California?"* or *"Can we host our Brazilian customer data in Virginia?"*. If an assistant answers from memory instead of using the tools, add this once as a standing instruction (Cursor: Settings > Rules > User Rules; Claude Desktop: profile preferences or a Project's instructions):
 
-  > For questions about personal data, consent, privacy notices, data subject requests, breach notification or moving data between countries, use the privacy MCP tools and quote the deadlines and source_url they return.
+  > For questions about personal data, consent, privacy notices, data subject requests, breach notification or moving data between countries, use the privacy MCP tools and quote the IDs, deadlines and source_url they return, with each deadline in the unit returned.
 
-- **Codes:** `CA` is Canada and `US-CA` is California. `US` alone makes the assistant ask which state applies.
+- **Codes:** `CA` is Canada and `US-CA` is California. `US` alone makes the assistant ask which state applies. Law names such as `GDPR`, `CCPA` and `LGPD`, and canonical IDs such as `PRIVACY:US-CA`, work wherever a code does.
 - **Approvals:** clients usually ask before each tool call. All tools are read-only, so you can allow them permanently if your client offers that.
 
 ## Testing without a chat app

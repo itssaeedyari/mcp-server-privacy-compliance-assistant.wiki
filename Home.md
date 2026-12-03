@@ -27,8 +27,9 @@ Statutory deadlines, thresholds and penalties come from a bundled, versioned reg
 
 ## At a glance
 
-- **4 read-only tools and 1 resource:** obligations by jurisdiction, consent-banner rules, cross-border transfer checks and multi-region comparisons, plus an index of the registry.
+- **5 read-only tools and 1 resource:** a rule search, obligations by jurisdiction, consent-banner rules, cross-border transfer checks and multi-region comparisons, plus an index of the registry.
 - **70 jurisdictions:** the EU and all 27 member states, 25 US states plus the federal sectoral rules, and 16 other regimes across Europe, the Americas, APAC, the Middle East and Africa.
+- **Exact IDs and deadlines:** every record and rule has a canonical ID to cite (`PRIVACY:US-CA`, `PRIVACY:US-CA:BREACH_NOTIFY`), and a deadline is given in the unit the law itself states, never converted.
 - **Sourced and dated:** every record has `effective_date`, `source_url`, `sources` and `last_verified`; the registry has a schema version and an update date.
-- **Offline and read-only:** no network calls, no file writes, no subprocesses. The inputs are jurisdiction codes, never your data.
+- **Offline and read-only:** no network calls, no file writes, no subprocesses. The inputs are jurisdiction codes and a short search query, never your data.
 - **License:** Apache-2.0 for the code and the registry. See the [repository](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant), the [releases](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant/releases), the [PyPI package](https://pypi.org/project/mcp-server-privacy-compliance-assistant/), the [announcement post](https://saeedyari.com/blog/open-source-privacy-compliance-mcp-server) and the [issue tracker](https://github.com/itssaeedyari/mcp-server-privacy-compliance-assistant/issues).

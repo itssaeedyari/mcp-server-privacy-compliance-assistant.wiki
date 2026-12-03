@@ -118,7 +118,7 @@ Returns a short verdict: `id` (`PRIVACY:<origin>:TRANSFER`), `to` (the destinati
 | `restricted` | A mechanism is needed: `detail=true` lists them in order |
 | `prohibited` | The law bans it for this data category, such as bulk sensitive data from the US to a country of concern |
 
-Pass `detail=true` whenever the status is not `adequate`, or you need to act on the answer. It returns the full result, also as one line of JSON: `adequacy_status` and `risk_level` (the same values as `status` and `risk`), the `reason`, `required_mechanisms`, `warnings` (a destination that is partly prohibited), the origin's `origin_transfer_notes` and `origin_localization`, its `sources`, the `origin` and `destination` summaries, a `routing` note when the origin is not an exact match, and the `disclaimer` and `registry` block. The transfer is judged by the origin's law; the destination record is shown for context only.
+Pass `detail=true` whenever the status is not `adequate`, or you need to act on the answer. It returns the full result, also as one line of JSON: `adequacy_status` and `risk_level` (the same values as `status` and `risk`), the `reason`, `required_mechanisms`, `warnings` (a destination that is partly prohibited), the origin's `origin_transfer_notes` and `origin_localization`, its `sources`, the `origin` and `destination` summaries, a `routing` note when the origin has no record of its own (not for `US`, which needs no state for a transfer; since 0.2.2), and the `disclaimer` and `registry` block. The transfer is judged by the origin's law; the destination record is shown for context only.
 
 ## Comparing jurisdictions
 

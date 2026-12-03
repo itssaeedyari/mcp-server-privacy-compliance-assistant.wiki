@@ -48,6 +48,12 @@ Use it for a quick, exact answer to a deadline or threshold question, or to find
   {"advisory_only":true,"matches":[{"id":"PRIVACY:EU:BREACH_NOTIFY","title":"Breach notification deadline","score":0.5,"value":72,"unit":"hours"}],"total":1,"fallback":true}
   ```
 
+- `"needs_subnational_resolution": true` (since 0.2.1) means the query named the US without a state. The values are the federal sectoral rules (`PRIVACY:US-FEDERAL`), not a state's law: the assistant asks which state applies and searches again with its code (`US-CA`). *"US breach notification deadline"* returns:
+
+  ```json
+  {"advisory_only":true,"matches":[{"id":"PRIVACY:US-FEDERAL:BREACH_NOTIFY","title":"Breach notification deadline","score":1.0,"value":60,"unit":"days"}],"total":1,"needs_subnational_resolution":true}
+  ```
+
 - `value` is the headline number only. `detail=true` adds `note` (the conditions, the exceptions and who must be told by when), `source_url` and `last_verified` to each match, and the `disclaimer` and `registry` block to the result. Use it before you give someone a deadline to act on. `CONSENT` has no note.
 
 ## Obligations
@@ -97,7 +103,7 @@ For example, an ad pixel for California users:
 | `data_category` | `standard` (default), `sensitive` or `children` |
 | `detail` | `false` (default) or `true` |
 
-Returns a short verdict: `id` (`PRIVACY:<origin>:TRANSFER`), `to` (the destination code), `status` and `risk` (`low`, `medium` or `high`). `"fallback": true` is added when the origin has no record and the EU GDPR baseline was used. For example, from the UK to the US:
+Returns a short verdict: `id` (`PRIVACY:<origin>:TRANSFER`), `to` (the destination code), `status` and `risk` (`low`, `medium` or `high`). `"fallback": true` is added when the origin has no record and the EU GDPR baseline was used. A `US` origin needs no state, because the transfer rules are the same in every state. For example, from the UK to the US:
 
 ```json
 {"advisory_only":true,"id":"PRIVACY:GB:TRANSFER","to":"US","status":"conditional","risk":"low"}

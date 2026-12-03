@@ -77,7 +77,7 @@ Values are as of the registry's `last_updated` date (2026-12-04). Each record wa
 | A canonical ID (`PRIVACY:US-CA`, `PRIVACY:US-CA:DSAR`) | The record the ID names (`US-CA`) |
 | A law name (`GDPR`, `UK GDPR`, `CCPA`, `CPRA`, `LGPD`, `PIPL`, `DPDP`, `DIFC`, `ADGM`) | The same as `EU`, `GB`, `US-CA`, `US-CA`, `BR`, `CN`, `IN`, `AE-DIFC`, `AE-ADGM` |
 | A member state written with its union (`EU-DE`) | The same as `DE` |
-| `US` | `needs_subnational_resolution` with the 25 state options, as IDs (`PRIVACY:US-CA`), and the federal sectoral baseline (`US-FEDERAL`): the assistant asks which state applies. The short results of `search_privacy_rules` and `evaluate_cross_border_transfer` give the `US-FEDERAL` rules without that note |
+| `US` | `needs_subnational_resolution` with the 25 state options, as IDs (`PRIVACY:US-CA`), and the federal sectoral baseline (`US-FEDERAL`): the assistant asks which state applies. A `search_privacy_rules` result gives the `US-FEDERAL` values with `"needs_subnational_resolution": true` (since 0.2.1). The short transfer verdict gives the federal verdict without it, because the transfer rules are the same in every state |
 | A US state without a record (`US-WY`) | `US-FEDERAL`, with a note that the state's data breach notification statute still applies |
 | A Canadian province without a record (`CA-ON`) | `CA` (PIPEDA), with a note |
 | `CA-AB` or `CA-BC` | `CA` as a baseline, with a note that the province has its own private-sector law the registry does not cover yet |

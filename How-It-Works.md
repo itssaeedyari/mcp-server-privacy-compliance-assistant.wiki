@@ -37,7 +37,7 @@ A test checks every record on every change: required fields and types, allowed v
 
 1. A rule ID in the query (`PRIVACY:US-CA:BREACH_NOTIFY`) returns that rule alone, with score 1.0.
 2. Otherwise the jurisdictions the query names are resolved like any code. A jurisdiction can be named by canonical ID, law name, jurisdiction name or code; inside a sentence, a two-letter code counts only in capitals (`DE breach`, not `de breach`).
-3. If no jurisdiction is recognized, or the one named has no record, the `EU` record answers and the result has `fallback: true`.
+3. If no jurisdiction is recognized, or the one named has no record, the `EU` record answers and the result has `fallback: true`. If the query names `US` without a state, the `US-FEDERAL` record answers and the result has `needs_subnational_resolution: true` (since 0.2.1).
 4. Each rule scores the share of the remaining words it covers, after common words such as "deadline" and "what" are left out. Rules under 0.45 are dropped. If no words remain, all seven rules are listed in the order above.
 5. `limit` (3 by default, 50 at most) cuts the list; `total` counts every match.
 
